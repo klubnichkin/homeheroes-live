@@ -27,13 +27,8 @@
       "permanent": true
     },
     {
-      "source": "/charlotte-nc/appliance-repair",
-      "destination": "/appliance-repair-charlotte",
-      "permanent": true
-    },
-    {
-      "source": "/charlotte-nc/services",
-      "destination": "/appliance-repair-charlotte",
+      "source": "/appliance-repair-charlotte",
+      "destination": "/charlotte-nc/appliance-repair",
       "permanent": true
     },
     {

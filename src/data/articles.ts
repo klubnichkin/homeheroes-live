@@ -212,7 +212,7 @@ export const articles: Article[] = [
       { title: 'Signs your dryer vent needs cleaning', href: '/blog/useful-info/signs-dryer-vent-needs-cleaning' },
       { title: 'Dryer taking too long to dry', href: '/charlotte-nc/dryer-taking-too-long-to-dry' },
     ],
-    relatedService: { label: 'Charlotte Appliance Repair →', href: '/appliance-repair-charlotte' },
+    relatedService: { label: 'Charlotte Appliance Repair →', href: '/charlotte-nc/appliance-repair' },
   },
   {
     slug: 'how-to-find-appliance-model-number',
@@ -270,7 +270,7 @@ export const articles: Article[] = [
       { title: 'Appliance repair cost in Charlotte', href: '/charlotte-nc/appliance-repair-cost' },
       { title: 'Washer error codes', href: '/charlotte-nc/washer-error-codes' },
     ],
-    relatedService: { label: 'Book Appliance Repair →', href: '/appliance-repair-charlotte' },
+    relatedService: { label: 'Book Appliance Repair →', href: '/charlotte-nc/appliance-repair' },
   },
 ];
 

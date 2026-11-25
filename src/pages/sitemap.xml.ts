@@ -26,7 +26,6 @@ export const GET: APIRoute = () => {
   const add = (path: string, lastmod: string) => entries.set(`${SITE_URL}${path}`, lastmod);
 
   add('/', LEGACY);
-  add('/appliance-repair-charlotte', CONTENT_UPDATED);
   add('/plumbing-charlotte', LEGACY);
   add('/services/hvac', '2026-06-01');
   add('/services/electrical', '2026-06-03');
@@ -34,6 +33,9 @@ export const GET: APIRoute = () => {
 
   // Charlotte: hand-written pages (handyman, cost guides, symptom guides…)
   for (const slug of charlotteStatic) add(`/charlotte-nc/${slug}`, LEGACY);
+  // Override dates for pages updated in this rebuild
+  add('/charlotte-nc/appliance-repair', CONTENT_UPDATED);
+  add('/charlotte-nc/services', CONTENT_UPDATED);
 
   // Service pages for every city, plus suburb hubs
   for (const city of cities) {

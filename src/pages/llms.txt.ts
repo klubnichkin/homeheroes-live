@@ -43,7 +43,7 @@ export const GET: APIRoute = () => {
   push(`- Refrigerator sealed system (compressor, refrigerant): ${sealedSystemRange}`);
   push(`- Full guide: ${u('/charlotte-nc/appliance-repair-cost')}`, '');
 
-  push('## Services', '', `- [Appliance repair in Charlotte (overview)](${u('/appliance-repair-charlotte')})`);
+  push('## Services', '', `- [Appliance repair in Charlotte (overview)](${u('/charlotte-nc/appliance-repair')})`);
   for (const s of services) push(`- [${s.name}](${u(`/charlotte-nc/${s.slug}`)})`);
   push('');
 

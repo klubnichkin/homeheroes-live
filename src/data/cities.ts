@@ -20,7 +20,7 @@ export interface City {
   county: string;
   phone: string;
   phoneHref: string;
-  /** The city's top appliance-repair page. Charlotte's is the main /appliance-repair-charlotte page. */
+  /** The city's top appliance-repair page. Charlotte's is /charlotte-nc/appliance-repair. */
   hubPath: string;
   shortDesc: string;
   areaType: string;
@@ -53,7 +53,7 @@ export const cities: City[] = [
     name: 'Charlotte',
     displayName: 'Charlotte, NC',
     county: 'Mecklenburg County',
-    hubPath: '/appliance-repair-charlotte',
+    hubPath: '/charlotte-nc/appliance-repair',
     shortDesc: 'Same-day appliance repair across every Charlotte neighborhood, from Uptown towers to Ballantyne cul-de-sacs.',
     areaType: 'City',
     zips: ['28202', '28203', '28204', '28205', '28206', '28207', '28208', '28209', '28210', '28211', '28212', '28213', '28215', '28216', '28217', '28226', '28227', '28262', '28269', '28270', '28273', '28277', '28278'],

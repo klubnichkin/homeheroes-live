@@ -68,7 +68,7 @@ const schema = {
     faqSchema(city.faq),
     breadcrumbSchema([
       { name: 'Home', path: '/' },
-      { name: 'Appliance Repair Charlotte', path: '/appliance-repair-charlotte' },
+      { name: 'Appliance Repair Charlotte', path: '/charlotte-nc/appliance-repair' },
       { name: `Appliance Repair ${city.name}`, path: city.hubPath },
     ]),
   ],
@@ -82,7 +82,7 @@ const schema = {
         <ol style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px">
           <li><a href="/" style="color:rgba(255,255,255,0.5);text-decoration:none">Home</a></li>
           <li style="color:rgba(255,255,255,0.3)">›</li>
-          <li><a href="/appliance-repair-charlotte" style="color:rgba(255,255,255,0.5);text-decoration:none">Appliance Repair Charlotte</a></li>
+          <li><a href="/charlotte-nc/appliance-repair" style="color:rgba(255,255,255,0.5);text-decoration:none">Appliance Repair Charlotte</a></li>
           <li style="color:rgba(255,255,255,0.3)">›</li>
           <li style="color:rgba(255,255,255,0.8)">{city.name}</li>
         </ol>

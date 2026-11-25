@@ -28,7 +28,7 @@ export function getStaticPaths() {
     for (const service of services) {
       paths.push({ params: { city: city.slug, slug: service.slug }, props: { type: 'service', city, service } });
     }
-    // Suburb hub. Charlotte's hub is /appliance-repair-charlotte.
+    // Suburb hub. Charlotte's hub is /charlotte-nc/appliance-repair.
     if (city.slug !== 'charlotte-nc') {
       paths.push({ params: { city: city.slug, slug: 'appliance-repair' }, props: { type: 'cityHub', city } });
     }
@@ -140,7 +140,7 @@ const hubSchema = hubSlug
         { '@type': 'CollectionPage', name: hubH1, url: abs(`/charlotte-nc/${hubSlug}`) },
         breadcrumbSchema([
           { name: 'Home', path: '/' },
-          { name: 'Appliance Repair Charlotte', path: '/appliance-repair-charlotte' },
+          { name: 'Appliance Repair Charlotte', path: '/charlotte-nc/appliance-repair' },
           { name: hubH1, path: `/charlotte-nc/${hubSlug}` },
         ]),
       ],

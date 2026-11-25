@@ -1,0 +1,134 @@
+---
+import '../../styles/global.css';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import Analytics from '../../components/seo/Analytics.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { businessGraph, business } from '../../data/business';
+import { breadcrumbSchema, abs } from '../../lib/seo';
+import { phone, phoneHref } from '../../data/siteData';
+
+const canonical = abs('/charlotte-nc/services');
+const title = 'Home Services in Charlotte, NC | Home Heroes';
+const description = `HomeHeroes provides appliance repair, plumbing, HVAC, electrical and handyman services across Charlotte, NC. Same-day availability. Call ${phone}.`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...businessGraph(),
+    {
+      '@type': 'CollectionPage',
+      name: 'Home Services in Charlotte, NC',
+      url: canonical,
+      about: { '@id': abs('/#business') },
+    },
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Services', path: '/charlotte-nc/services' },
+    ]),
+  ],
+};
+
+const categories = [
+  {
+    name: 'Appliance Repair',
+    href: '/charlotte-nc/appliance-repair',
+    description: 'Refrigerators, washers, dryers, dishwashers, ovens, ranges, microwaves and more. Same-day service across Charlotte.',
+    cta: 'View appliance repair services',
+  },
+  {
+    name: 'Plumbing',
+    href: '/plumbing-charlotte',
+    description: 'Leaks, clogs, water heaters, faucets and fixtures. Licensed plumbers available same day.',
+    cta: 'View plumbing services',
+  },
+  {
+    name: 'HVAC',
+    href: '/services/hvac',
+    description: 'AC repair, furnace repair, heat pumps and duct work across the Charlotte metro.',
+    cta: 'View HVAC services',
+  },
+  {
+    name: 'Electrical',
+    href: '/services/electrical',
+    description: 'Outlets, panels, lighting and wiring. Licensed electricians in Charlotte.',
+    cta: 'View electrical services',
+  },
+  {
+    name: 'Handyman',
+    href: '/charlotte-nc/handyman',
+    description: 'Furniture assembly, mounting, minor repairs and home maintenance throughout Charlotte.',
+    cta: 'View handyman services',
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" /></noscript>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</head>
+<body>
+  <Header />
+  <main>
+    <section style="background:#080f1e;padding:60px 24px 56px">
+      <div style="max-width:900px;margin:0 auto;text-align:center">
+        <nav aria-label="Breadcrumb" style="margin-bottom:16px">
+          <ol style="display:flex;align-items:center;justify-content:center;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap">
+            <li><a href="/" style="font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none">Home</a></li>
+            <li style="font-size:13px;color:rgba(255,255,255,0.3)" aria-hidden="true">›</li>
+            <li style="font-size:13px;color:rgba(255,255,255,0.75)" aria-current="page">Services</li>
+          </ol>
+        </nav>
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#dc2626;margin-bottom:16px">Charlotte, NC</div>
+        <h1 style="color:#fff;font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1.15;margin:0 0 20px;letter-spacing:-0.02em">Home Services in Charlotte, NC</h1>
+        <p style="color:rgba(255,255,255,0.72);font-size:17px;line-height:1.65;margin:0 auto 32px;max-width:620px">HomeHeroes connects Charlotte homeowners with same-day appliance repair, plumbing, HVAC, electrical and handyman professionals.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <a href={phoneHref} style="display:inline-flex;align-items:center;gap:8px;padding:14px 24px;background:linear-gradient(135deg,#b01616,#dc2626);color:#fff;font-weight:700;font-size:16px;border-radius:10px;text-decoration:none">Call {phone}</a>
+          <a href="#contact-form" style="display:inline-flex;align-items:center;padding:14px 24px;border:2px solid rgba(255,255,255,0.25);color:#fff;font-weight:600;font-size:16px;border-radius:10px;text-decoration:none">Get Free Quote</a>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:72px 24px;background:#f8f9fc">
+      <div style="max-width:1100px;margin:0 auto">
+        <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#dc2626;margin-bottom:14px">What We Do</div>
+        <h2 style="font-size:clamp(1.5rem,2.8vw,2.2rem);font-weight:900;letter-spacing:-0.03em;color:#060c19;margin:0 0 40px;line-height:1.1">Services Available in Charlotte</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px">
+          {categories.map(c => (
+            <a href={c.href} style="display:flex;flex-direction:column;gap:10px;padding:28px;background:#fff;border:1px solid rgba(30,50,80,0.09);border-radius:16px;text-decoration:none;transition:box-shadow 0.15s,border-color 0.15s" class="svc-card">
+              <div style="font-size:1.1rem;font-weight:800;color:#060c19">{c.name}</div>
+              <p style="font-size:0.92rem;color:#4a5e74;line-height:1.6;margin:0;flex:1">{c.description}</p>
+              <span style="font-size:0.88rem;font-weight:700;color:#b01616">{c.cta} →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <ContactCTA />
+  </main>
+  <Footer />
+  <Analytics />
+</body>
+</html>
+
+<style>
+  .svc-card:hover { box-shadow: 0 6px 22px rgba(176,22,22,0.09); border-color: rgba(176,22,22,0.22); }
+</style>
