@@ -1,0 +1,388 @@
+---
+import SeoPageLayout from '../../layouts/SeoPageLayout.astro';
+import FAQSection from '../../components/seo/FAQSection.astro';
+import SEOCTA from '../../components/seo/SEOCTA.astro';
+import StickyMobileCTA from '../../components/cro/StickyMobileCTA.astro';
+import QuickAnswer from '../../components/seo/QuickAnswer.astro';
+import { phone, phoneHref } from '../../data/siteData';
+import { businessGraph, business } from '../../data/business';
+import { breadcrumbSchema, faqSchema, abs } from '../../lib/seo';
+
+const base = 'https://tryhomeheroes.com';
+const canonical = `${base}/charlotte-nc/cold-plunge-repair`;
+
+const faqs = [
+  {
+    q: 'Why is my cold plunge not getting cold?',
+    a: 'The most common causes are a failing or low-on-refrigerant chiller compressor, dirty condenser coils restricting heat exchange, a faulty temperature sensor sending wrong readings to the control board, or low water flow through the heat exchanger. A clogged filter can also cut flow enough to prevent effective cooling. A technician can pinpoint the specific cause during a diagnostic visit.',
+  },
+  {
+    q: 'Can a cold plunge chiller be repaired?',
+    a: 'Yes, in many cases. Sensor failures, fan motor problems, control board faults, pump issues, and filtration problems are all repairable. Compressor failure on an older unit is more involved and may make replacement the better option depending on part availability and the age of the system.',
+  },
+  {
+    q: 'Why does my chiller keep shutting off?',
+    a: 'Repeated shutdowns usually point to a thermal overload protection triggering because the unit is overheating, low refrigerant causing the system to cycle off on a low-pressure cutout, a dirty condenser coil forcing the compressor to work harder, or an electrical fault. Running the chiller without diagnosing the root cause can cause further damage.',
+  },
+  {
+    q: 'The pump is running but water is not circulating. What is wrong?',
+    a: "A pump that runs without circulating water is often air-locked, has a clogged impeller, or is pumping against a closed or partially closed valve. A very dirty filter can also reduce flow to nearly nothing. We check the full circulation path to find where flow is restricted.",
+  },
+  {
+    q: 'How often should I clean the cold plunge filter?',
+    a: 'That depends on how frequently the tub is used and the size of your filter housing. Most manufacturers recommend inspecting the filter weekly with heavy use and cleaning or replacing it every two to four weeks. A rising pressure reading on the filter gauge is the clearest sign it needs attention.',
+  },
+  {
+    q: 'Is it worth repairing an older cold plunge?',
+    a: "It depends on what failed and how old the unit is. A pump, sensor, filter housing, or control board replacement is usually worth doing even on a several-year-old system. A sealed system (compressor plus refrigerant) failure on a unit that's already had multiple repairs is a closer call. We give you a straight assessment and quote before any work starts.",
+  },
+  {
+    q: 'Can you repair outdoor cold plunge systems?',
+    a: 'Yes. We service both indoor and outdoor setups in the Charlotte area. Outdoor units face additional wear from UV exposure, temperature swings, and debris around the condenser. We inspect and service outdoor chillers, pumps, and filtration the same as indoor systems.',
+  },
+  {
+    q: 'Do you repair standalone chillers that are not part of a tub?',
+    a: 'Yes. We diagnose and repair standalone chiller units connected to converted tubs, stock tanks, or custom plunge setups, as well as integrated cold plunge systems.',
+  },
+  {
+    q: 'What should I do before booking a repair visit?',
+    a: 'Note the brand and model of your chiller and tub if you have them, describe what the system is doing (or not doing), and check whether any error code or indicator light is showing on the control panel. That information helps us bring the right tools and reduces the chance of a second trip.',
+  },
+  {
+    q: 'Can you service cold plunge systems at gyms or wellness facilities?',
+    a: 'Yes. We service residential cold plunge systems and commercial setups at gyms, training facilities, spas, and wellness centers in Charlotte and the surrounding area.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...businessGraph(),
+    {
+      '@type': 'Service',
+      '@id': `${canonical}#service`,
+      name: 'Cold Plunge Repair in Charlotte, NC',
+      serviceType: 'Cold Plunge Repair',
+      url: canonical,
+      provider: { '@id': abs('/#business') },
+      areaServed: {
+        '@type': 'City',
+        name: 'Charlotte',
+        containedInPlace: { '@type': 'AdministrativeArea', name: 'Mecklenburg County, NC' },
+      },
+    },
+    faqSchema(faqs),
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Appliance Repair Charlotte', path: '/charlotte-nc/appliance-repair' },
+      { name: 'Cold Plunge Repair', path: '/charlotte-nc/cold-plunge-repair' },
+    ]),
+  ],
+};
+
+const problems = [
+  {
+    title: 'Cold Plunge Not Cooling',
+    detail: 'Water temperature is rising or never reaches your target. The chiller compressor, refrigerant level, condenser coils, or the temperature sensor may be the cause. We trace the problem and quote before we touch anything.',
+  },
+  {
+    title: 'Chiller Not Starting',
+    detail: 'The unit does not power on or makes no sound when triggered. We test the electrical supply, capacitors, control board, and thermal cutoffs to find where the startup sequence is breaking down.',
+  },
+  {
+    title: 'Pump Not Circulating Water',
+    detail: 'The pump is running but water flow is weak or absent. Likely culprits are a clogged filter, air lock in the lines, a closed valve, or a failed pump impeller.',
+  },
+  {
+    title: 'Chiller Keeps Shutting Off',
+    detail: 'Repeated automatic shutdowns point to thermal overload protection, low refrigerant tripping the pressure cutout, or a dirty condenser forcing the compressor to overwork. Running through repeated cycles without diagnosing this causes additional damage.',
+  },
+  {
+    title: 'Water Leaking',
+    detail: 'Leaks at hose fittings, barbed connections, valves, or the tub shell. We find the source and repair or replace the affected component before water damage spreads.',
+  },
+  {
+    title: 'Unusual Noise',
+    detail: 'Grinding or rattling from the chiller often means a worn fan bearing or debris in the condenser. Noise from the pump usually points to cavitation, a failing bearing, or vibration from a loose mount.',
+  },
+  {
+    title: 'High Filter Pressure / Poor Flow',
+    detail: 'A clogged filter cuts circulation enough to prevent effective cooling and puts strain on the pump. We inspect the filtration circuit and can service or replace filter housings and media.',
+  },
+  {
+    title: 'Breaker Trips',
+    detail: 'If the circuit breaker trips when the chiller runs, the compressor may be drawing excess current, there may be a wiring fault, or the circuit is undersized for the load. This needs proper electrical diagnosis before the unit is restarted.',
+  },
+  {
+    title: 'Temperature Fluctuating',
+    detail: 'Inconsistent water temperature between sessions often points to a faulty temperature sensor, low refrigerant, or insufficient water flow through the heat exchanger.',
+  },
+  {
+    title: 'Error Code on Control Panel',
+    detail: 'Error codes vary by brand and model. We read the code, check the corresponding system, and repair the actual fault rather than just resetting the display.',
+  },
+];
+
+const components = [
+  { name: 'Chiller Unit', desc: 'Compressor, refrigerant circuit, condenser coils, fan motor' },
+  { name: 'Circulation Pump', desc: 'Impeller, motor, seals, flow rate' },
+  { name: 'Filtration System', desc: 'Filter housing, media, pressure gauge, bypass valve' },
+  { name: 'Tub Plumbing', desc: 'Hoses, barbed fittings, quick-connects, unions, check valves' },
+  { name: 'Temperature Sensors', desc: 'Thermocouple, thermistor, probe placement and calibration' },
+  { name: 'Control Panel', desc: 'Display, buttons, error codes, thermostat setpoint' },
+  { name: 'Electrical Connections', desc: 'Power supply, wiring, fuses, capacitors, contactors' },
+  { name: 'Condenser', desc: 'Heat-exchange coil, airflow clearance, coil cleaning' },
+  { name: 'Drainage', desc: 'Drain valve, overflow line, condensate routing' },
+];
+---
+
+<SeoPageLayout
+  title="Cold Plunge Repair Charlotte, NC | Home Heroes"
+  description="Cold plunge repair in Charlotte, NC. HomeHeroes diagnoses chiller failures, pump problems, filtration issues and leaks on residential and commercial cold plunge systems. Call (704) 512-0111."
+  canonical={canonical}
+  schema={schema}
+  ogImage="/images/repairs/cold-plunge-chiller-charlotte.jpg"
+>
+  <StickyMobileCTA phone={phone} phoneHref={phoneHref} />
+
+  <!-- Hero -->
+  <section style="background:#080f1e;padding:60px 24px 56px">
+    <div style="max-width:900px;margin:0 auto">
+      <nav aria-label="Breadcrumb" style="margin-bottom:16px">
+        <ol style="display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap">
+          <li><a href="/" style="font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none">Home</a></li>
+          <li style="font-size:13px;color:rgba(255,255,255,0.25)" aria-hidden="true">›</li>
+          <li><a href="/charlotte-nc/appliance-repair" style="font-size:13px;color:rgba(255,255,255,0.45);text-decoration:none">Charlotte, NC</a></li>
+          <li style="font-size:13px;color:rgba(255,255,255,0.25)" aria-hidden="true">›</li>
+          <li style="font-size:13px;color:rgba(255,255,255,0.75)" aria-current="page">Cold Plunge Repair</li>
+        </ol>
+      </nav>
+      <div class="sec-label" style="margin-bottom:16px">Charlotte, NC</div>
+      <h1 style="color:#fff;font-size:clamp(28px,4.5vw,52px);font-weight:800;line-height:1.1;margin:0 0 20px;letter-spacing:-0.025em">Cold Plunge Repair<br>in Charlotte, NC</h1>
+      <p style="color:rgba(255,255,255,0.75);font-size:17px;line-height:1.65;margin:0 0 16px;max-width:620px">
+        Chiller not cooling? Pump running but no flow? Water temperature inconsistent? HomeHeroes diagnoses and repairs cold plunge systems across Charlotte and the surrounding metro.
+      </p>
+      <p style="color:rgba(255,255,255,0.6);font-size:15px;line-height:1.6;margin:0 0 32px;max-width:620px">
+        We work on residential cold plunge tubs, standalone chillers, and gym or wellness facility equipment.
+      </p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a href={phoneHref} style="display:inline-flex;align-items:center;gap:8px;padding:14px 24px;background:linear-gradient(135deg,#b01616,#dc2626);color:#fff;font-weight:700;font-size:16px;border-radius:10px;text-decoration:none">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          Call {phone}
+        </a>
+        <a href="#contact-form" style="display:inline-flex;align-items:center;padding:14px 24px;border:2px solid rgba(255,255,255,0.3);color:#fff;font-weight:600;font-size:16px;border-radius:10px;text-decoration:none">
+          Schedule Service
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero image -->
+  <section style="background:#060c19;padding:0">
+    <img
+      src="/images/repairs/cold-plunge-chiller-charlotte.jpg"
+      alt="Cold plunge chiller and filtration system being inspected in a Charlotte garage"
+      width="1280"
+      height="720"
+      style="width:100%;max-height:460px;object-fit:cover;display:block"
+      loading="eager"
+    />
+  </section>
+
+  <!-- Quick Answer -->
+  <QuickAnswer
+    heading="Cold Plunge Repair in Charlotte"
+    text={`HomeHeroes diagnoses cold plunge chillers, circulation pumps, filtration systems, and plumbing connections in Charlotte, NC. If your system is not cooling, not circulating, leaking, or showing an error code, we schedule a diagnostic visit, identify the root cause, and explain your options. We work on residential cold plunge tubs and commercial setups at gyms and wellness facilities. We provide a quote before any repair work begins, and all completed repairs carry our ${business.warrantyDays}-day warranty on parts and labor.`}
+  />
+
+  <!-- Common Problems -->
+  <section class="bg-light-section" style="padding:72px 24px">
+    <div style="max-width:1200px;margin:0 auto">
+      <div class="sec-label" style="margin-bottom:14px">Common Issues</div>
+      <h2 class="cp-h2">Common Cold Plunge Problems We Repair</h2>
+      <p class="cp-lead">Most cold plunge failures involve the chiller, pump, filtration circuit, or electrical supply. Here are the problems we see most often.</p>
+      <div class="cp-grid">
+        {problems.map(p => (
+          <div class="cp-card">
+            <div class="cp-card-title">{p.title}</div>
+            <p class="cp-card-text">{p.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Components / Systems We Diagnose -->
+  <section class="bg-white-section" style="padding:72px 24px">
+    <div style="max-width:1100px;margin:0 auto">
+      <div class="sec-label" style="margin-bottom:14px">What We Inspect</div>
+      <h2 class="cp-h2">Components and Systems We Diagnose</h2>
+      <p class="cp-lead">A cold plunge system is made up of several connected components. We inspect the full system, not just the part that is visibly failing.</p>
+      <div class="comp-grid">
+        {components.map(c => (
+          <div class="comp-card">
+            <div class="comp-name">{c.name}</div>
+            <div class="comp-desc">{c.desc}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Types of Systems -->
+  <section class="bg-light-section" style="padding:72px 24px">
+    <div style="max-width:1000px;margin:0 auto">
+      <div class="sec-label" style="margin-bottom:14px">What We Service</div>
+      <h2 class="cp-h2">Types of Cold Plunge Systems</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:28px">
+        {[
+          { t: 'Integrated Cold Plunge Tubs', d: 'Self-contained units with the chiller built into or attached directly to the tub.' },
+          { t: 'External Chiller Setups', d: 'A standalone chiller unit connected by hoses to a separate tub or converted container.' },
+          { t: 'Indoor Units', d: 'Basement, garage, and utility-room installations requiring proper condensate and airflow management.' },
+          { t: 'Outdoor Units', d: 'Patio, deck, and pool-area setups exposed to weather, UV, and temperature swings.' },
+          { t: 'Residential Recovery Systems', d: 'Home setups used for recovery, contrast therapy, or athletic training.' },
+          { t: 'Gym and Wellness Facility Systems', d: 'Commercial-use cold plunge units at gyms, training centers, spas, and wellness studios.' },
+        ].map(item => (
+          <div style="background:#fff;border:1px solid rgba(30,50,80,0.08);border-radius:12px;padding:22px 24px">
+            <div style="font-size:1rem;font-weight:800;color:#060c19;margin-bottom:8px">{item.t}</div>
+            <p style="font-size:0.88rem;color:#4a5e74;line-height:1.6;margin:0">{item.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands -->
+  <section class="bg-white-section" style="padding:64px 24px">
+    <div style="max-width:900px;margin:0 auto">
+      <div class="sec-label" style="margin-bottom:14px">Brands</div>
+      <h2 class="cp-h2">Cold Plunge Brands We Diagnose</h2>
+      <p style="font-size:1rem;color:#2a3c54;line-height:1.75;margin:0 0 20px">
+        We diagnose many common cold plunge and chiller systems, including those from Plunge, Renu Therapy, BlueCube, Ice Barrel, Odin, Penguin Chillers, and similar chiller-based setups. We also work on custom-built systems using generic water chillers connected to converted tubs or stock tanks.
+      </p>
+      <p style="font-size:0.95rem;color:#4a5e74;line-height:1.65;margin:0;padding:16px 20px;background:#f8f9fc;border-radius:10px;border-left:3px solid rgba(30,50,80,0.15)">
+        HomeHeroes is not an authorized service center for any cold plunge manufacturer. We perform independent diagnostics and repair based on our experience with refrigeration, pump, and filtration systems.
+      </p>
+    </div>
+  </section>
+
+  <!-- Diagnostic Process -->
+  <section class="bg-light-section" style="padding:72px 24px">
+    <div style="max-width:900px;margin:0 auto">
+      <div class="sec-label" style="margin-bottom:14px">What to Expect</div>
+      <h2 class="cp-h2">How a Cold Plunge Repair Visit Works</h2>
+      <div style="display:flex;flex-direction:column;gap:0;margin-top:32px">
+        {[
+          { n: '01', t: 'Describe the Problem', d: 'Tell us what the system is doing when you call or book online. The more specific you can be, the better prepared we arrive.' },
+          { n: '02', t: 'Schedule a Diagnostic Visit', d: 'We come to your Charlotte location and inspect the chiller, pump, filtration circuit, hoses, and electrical connections.' },
+          { n: '03', t: 'Root Cause Identified', d: 'We trace the failure to its source and explain what failed and why, in plain terms.' },
+          { n: '04', t: 'Quote Provided', d: 'We give you a repair quote before any work starts. You decide whether to proceed.' },
+          { n: '05', t: 'Repair Completed', d: 'With your approval, we complete the repair using the correct parts for your system.' },
+          { n: '06', t: 'System Tested', d: 'We verify that cooling and circulation are working correctly before we leave.' },
+        ].map((step, i, arr) => (
+          <div style={`display:flex;gap:20px;padding:24px 0;${i < arr.length - 1 ? 'border-bottom:1px solid rgba(30,50,80,0.08)' : ''}`}>
+            <div style="font-size:1.5rem;font-weight:900;color:#b01616;min-width:48px;line-height:1">{step.n}</div>
+            <div>
+              <div style="font-size:1rem;font-weight:800;color:#060c19;margin-bottom:6px">{step.t}</div>
+              <p style="font-size:0.95rem;color:#4a5e74;line-height:1.65;margin:0">{step.d}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Repair vs Replace -->
+  <section class="bg-white-section" style="padding:72px 24px">
+    <div style="max-width:1000px;margin:0 auto">
+      <div class="sec-label" style="margin-bottom:14px">Decision Guide</div>
+      <h2 class="cp-h2">Repair or Replace Your Cold Plunge?</h2>
+      <p style="font-size:1rem;color:#4a5e74;line-height:1.75;margin:0 0 32px">Most cold plunge failures are repairable. When a core component like the compressor fails on an older unit, replacement may make more sense. Here is a general guide.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div style="background:#f0faf5;border:1px solid rgba(52,211,153,0.3);border-radius:14px;padding:28px">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:#059669;margin-bottom:14px">Usually Worth Repairing</div>
+          <ul style="margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:9px">
+            {['Pump failure (motor, impeller, seals)', 'Temperature sensor or thermostat fault', 'Control board or display failure', 'Filter housing or valve replacement', 'Hose or fitting leak', 'Fan motor replacement', 'Electrical fault in wiring or capacitor', 'Error code with an identifiable cause'].map(item => (
+              <li style="font-size:0.92rem;color:#2a3c54;line-height:1.5">{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div style="background:#fff5f5;border:1px solid rgba(220,38,38,0.2);border-radius:14px;padding:28px">
+          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;color:#b01616;margin-bottom:14px">Consider Replacement When</div>
+          <ul style="margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:9px">
+            {['Compressor failed on a unit several years old', 'Refrigerant depleted and system is older', 'Severe internal corrosion on the chiller or plumbing', 'Repair cost approaches a comparable new unit', 'Multiple simultaneous system failures', 'Replacement parts are no longer available for the model'].map(item => (
+              <li style="font-size:0.92rem;color:#2a3c54;line-height:1.5">{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <p style="font-size:0.9rem;color:#6b7c93;margin:20px 0 0;font-style:italic">We give you an honest assessment after diagnosing the specific failure. We do not recommend replacement to sell a part we have on the truck.</p>
+    </div>
+  </section>
+
+  <!-- Maintenance -->
+  <section class="bg-light-section" style="padding:72px 24px">
+    <div style="max-width:900px;margin:0 auto">
+      <div class="sec-label" style="margin-bottom:14px">Preventive Care</div>
+      <h2 class="cp-h2">Cold Plunge Maintenance Tips</h2>
+      <p style="font-size:1rem;color:#4a5e74;line-height:1.75;margin:0 0 24px">Most cold plunge failures are gradual, not sudden. These habits reduce the risk of an unexpected breakdown.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px">
+        {[
+          { t: 'Keep the Filter Clean', d: 'Inspect the filter weekly with heavy use. A clogged filter cuts flow, stresses the pump, and reduces chiller efficiency.' },
+          { t: 'Clear Condenser Airflow', d: 'Keep at least 12 inches of clearance around the chiller. Lint, leaves, and debris on the coils reduce cooling capacity quickly.' },
+          { t: 'Inspect Hoses and Fittings', d: 'Check hose connections for cracking, weeping, or mineral buildup at fittings a few times each year.' },
+          { t: 'Follow Water Treatment Guidelines', d: 'Proper sanitation chemistry prevents scale buildup in the heat exchanger and extends pump seal life.' },
+          { t: 'Act on Early Warning Signs', d: 'Unusual noise, reduced cooling, or sluggish flow are easier and cheaper to address early than after a full failure.' },
+          { t: 'Protect Outdoor Units', d: 'Cover outdoor chillers during severe weather and drain lines if temperatures will drop below freezing.' },
+        ].map(tip => (
+          <div style="background:#fff;border:1px solid rgba(30,50,80,0.08);border-radius:12px;padding:20px 22px">
+            <div style="font-size:0.95rem;font-weight:800;color:#060c19;margin-bottom:7px">{tip.t}</div>
+            <p style="font-size:0.88rem;color:#4a5e74;line-height:1.6;margin:0">{tip.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Charlotte local -->
+  <section class="bg-white-section" style="padding:64px 24px">
+    <div style="max-width:900px;margin:0 auto">
+      <div class="sec-label" style="margin-bottom:14px">Service Area</div>
+      <h2 class="cp-h2">Cold Plunge Repair Across Charlotte and the Surrounding Area</h2>
+      <p style="font-size:1rem;color:#2a3c54;line-height:1.8;margin:0 0 16px">
+        We repair cold plunge systems throughout Charlotte, NC, including neighborhoods like Ballantyne, Myers Park, Dilworth, SouthPark, South End, NoDa, Uptown, and Steele Creek. We also serve the surrounding metro: Huntersville, Cornelius, Davidson, Mooresville, Matthews, Mint Hill, Pineville, Concord, Belmont, and Gastonia.
+      </p>
+      <p style="font-size:1rem;color:#2a3c54;line-height:1.8;margin:0">
+        Cold plunge setups are increasingly common in Charlotte-area homes, home gyms, and wellness facilities. If your system is down, we can get a technician to you to diagnose the problem.
+      </p>
+      <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap">
+        <a href="/charlotte-nc/appliance-repair" style="font-size:0.9rem;font-weight:700;color:#b01616;text-decoration:none">All Charlotte Services →</a>
+        <a href="/charlotte-nc/services" style="font-size:0.9rem;font-weight:700;color:#1a2c44;text-decoration:none">View All Home Services →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <FAQSection faqs={faqs} heading="Cold Plunge Repair FAQs" />
+
+  <!-- CTA -->
+  <SEOCTA
+    phone={phone}
+    phoneHref={phoneHref}
+    heading="Cold plunge not cooling? We'll diagnose it."
+  />
+
+</SeoPageLayout>
+
+<style>
+  .cp-h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 900; letter-spacing: -0.03em; color: #060c19; margin: 0 0 12px; line-height: 1.1; }
+  .cp-lead { font-size: 1rem; color: #4a5e74; line-height: 1.72; margin: 0 0 32px; max-width: 700px; }
+  .cp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .cp-card { background: #fff; border: 1px solid rgba(30,50,80,0.08); border-radius: 14px; padding: 22px 24px; }
+  .cp-card-title { font-size: 1rem; font-weight: 800; color: #060c19; margin-bottom: 8px; }
+  .cp-card-text { font-size: 0.9rem; color: #4a5e74; line-height: 1.65; margin: 0; }
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 28px; }
+  .comp-card { padding: 18px 20px; background: #f8f9fc; border-radius: 12px; border: 1px solid rgba(30,50,80,0.07); }
+  .comp-name { font-size: 0.95rem; font-weight: 800; color: #060c19; margin-bottom: 5px; }
+  .comp-desc { font-size: 0.85rem; color: #4a5e74; line-height: 1.55; }
+</style>

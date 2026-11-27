@@ -36,6 +36,7 @@ export const GET: APIRoute = () => {
   // Override dates for pages updated in this rebuild
   add('/charlotte-nc/appliance-repair', CONTENT_UPDATED);
   add('/charlotte-nc/services', CONTENT_UPDATED);
+  add('/charlotte-nc/cold-plunge-repair', CONTENT_UPDATED);
 
   // Service pages for every city, plus suburb hubs
   for (const city of cities) {
